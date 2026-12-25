@@ -957,7 +957,7 @@ me:GetAttributeChangedSignal("Gojo"):Connect(function()
  handId=nil
  rebuildHand()
 end)
-local News = {technique=Heroes.effect}
+local News = {technique=Heroes.effect, kit=Heroes.kit}
 function News.inv(inv)
 	Hud.setInv(inv)
 	rebuildHand()

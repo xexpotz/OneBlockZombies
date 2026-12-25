@@ -73,6 +73,9 @@ local function step(dt)
 		and not Movement.sneaking
 		and (me:GetAttribute("Hunger") or 100) > C.SprintFood
 	local pace = hum:GetAttribute("Pace") or 1
+	if (me:GetAttribute("TechniqueRush") or 0) > workspace:GetServerTimeNow() then
+		pace *= 1.6 -- Toji's Overdrive (HeroKits)
+	end
 	hum.WalkSpeed = C.Walk * pace * (Movement.sneaking and C.Sneak or Movement.sprinting and C.Sprint or 1)
 
 	low += ((Movement.sneaking and 1 or 0) - low) * math.min(dt * 14, 1)

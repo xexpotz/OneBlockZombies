@@ -5,6 +5,7 @@ local RunService = game:GetService("RunService")
 local TeleportService = game:GetService("TeleportService")
 local C = require(game:GetService("ReplicatedStorage").Shared.Config)
 local Progress = require(script.Parent.Progress)
+local Skins = require(game:GetService("ReplicatedStorage").Shared.HeroSkins)
 
 local Lobby = {}
 Lobby.match = game.PrivateServerId ~= "" and game.PrivateServerOwnerId == 0 -- a squad's own server
@@ -168,7 +169,7 @@ local function launch(g)
 	end
 	local heroes = {}
 	for _, p in squad do
-		heroes[tostring(p.UserId)] = Lobby.hero[p] or nil
+		heroes[tostring(p.UserId)] = Lobby.hero[p] or p:GetAttribute("HeroLook") or nil
 	end
 	local options = Instance.new("TeleportOptions")
 	options.ShouldReserveServer = true
@@ -221,16 +222,19 @@ function Act.padleave(player)
 end
 function Act.hero(player, id)
 	local on = id == "Gojo"
+	local look = type(id) == "string" and Skins.looks[id] and id or ""
+	local worn = player:GetAttribute("HeroLook") or ""
 	local char = player.Character
-	if not char or (id ~= "Gojo" and id ~= "Survivor") or os.clock() < (swapAt[player] or 0) then
+	if not char or (id ~= "Gojo" and id ~= "Survivor" and look == "") or os.clock() < (swapAt[player] or 0) then
 		return
 	end
-	if on == (Lobby.hero[player] == true) or on and Progress.best(player) < C.GojoNight then
+	if on == (Lobby.hero[player] == true) and look == worn or on and Progress.best(player) < C.GojoNight then
 		return
 	end
 	swapAt[player] = os.clock() + 0.5
 	Lobby.hero[player] = on or nil
 	player:SetAttribute("Gojo", on)
+	player:SetAttribute("HeroLook", look)
 	hooks.dress(char, on)
 end
 
@@ -253,8 +257,8 @@ local function place(player)
 	end
 	hum.UseJumpPower, hum.JumpHeight = false, C.JumpHeight
 	char:PivotTo(spawnFrame())
-	if Lobby.hero[player] then
-		hooks.dress(char, true)
+	if Lobby.hero[player] or (player:GetAttribute("HeroLook") or "") ~= "" then
+		hooks.dress(char, Lobby.hero[player] == true)
 	end
 	hum.Died:Once(function()
 		task.wait(2)

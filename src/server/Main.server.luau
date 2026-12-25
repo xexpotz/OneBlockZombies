@@ -552,7 +552,7 @@ function freshRun()
 		data[player].hold=previous.hold -- the player's screen still has this slot picked
 		for i=1,7 do player:SetAttribute("Technique"..i,nil) end
 		for name in player:GetAttributes() do
-			if string.sub(name, 1, 5) == "Made_" or string.sub(name, 1, 5) == "Buff_" then
+			if string.sub(name, 1, 5) == "Made_" or string.sub(name, 1, 5) == "Buff_" or string.sub(name, 1, 9) == "Technique" then
 				player:SetAttribute(name, nil)
 			end
 		end
@@ -980,6 +980,7 @@ end
 local PICKS = { "WOOD", "STONE", "IRON", "HULL" }
 local Do = {}
 Limitless.install(Do,data,parts,Sync)
+require(script.Parent.HeroPowers).install(Do, data, parts, Sync)
 
 function Do.dig(player, x, y, z)
 	local d = data[player]
@@ -1474,8 +1475,9 @@ local function arrive(player)
 		task.spawn(SkinStore.join, player) -- needs to know what you own
 		if data[player] and not resetting then
 			giveKit(player)
-			if type(sent.heroes) == "table" and sent.heroes[tostring(player.UserId)] then
-				Do.hero(player, "Gojo") -- it checks your best night itself
+			local hero = type(sent.heroes) == "table" and sent.heroes[tostring(player.UserId)]
+			if hero then
+				Do.hero(player, hero == true and "Gojo" or hero) -- it checks your best night itself
 			end
 		end
 	end)

@@ -96,15 +96,7 @@ Look.Blocks = {
 		{ 0.3, 4.36, 1.9, 0, 0, 0, "ffc145", M.Neon },
 	},
 	-- what the airship lowers
-	supply = {
-		{ 3, 3, 3, 0, 0, 0, "2f6f6b", M.Metal },
-		{ 3.16, 0.35, 3.16, 0, 1.4, 0, "b56a35", M.Metal },
-		{ 3.16, 0.35, 3.16, 0, -1.4, 0, "b56a35", M.Metal },
-		{ 0.35, 3.1, 3.12, 1.42, 0, 0, "b56a35", M.Metal },
-		{ 0.35, 3.1, 3.12, -1.42, 0, 0, "b56a35", M.Metal },
-		{ 1.5, 0.8, 3.1, 0, 0.1, 0, "efe2c2", M.Fabric },
-		{ 0.7, 0.7, 0.7, 0, 1.75, 0, "ffc145", M.Neon, { 18, 1.4, "ffc145" } },
-	},
+	supply = {}, -- built below
 	ice = { { 4, 4, 4, 0, 0, 0, "a9d8ea", M.Ice }, { 4.06, 0.7, 4.06, 0, 1.68, 0, "eef7fa", M.Snow } },
 	cinder = {
 		{ 4, 4, 4, 0, 0, 0, "38302f", M.Basalt },
@@ -130,6 +122,77 @@ Look.Blocks = {
 	prop = { { 4, 4, 4, 0, 0, 0, "a9743f", M.Wood } },
 	purpleleaf = { { 4, 4, 4, 0, 0, 0, "7a3fb0", M.LeafyGrass } },
 }
+
+-- The airship's crate: planks in a dark iron frame, copper corners, a painted parachute on every side, a beacon.
+-- Parts that show on two opposite sides are one bar through the middle.
+do
+	local list = { { 3, 3, 3, 0, 0, 0, "38210f", M.SmoothPlastic } }
+	local function add(...)
+		table.insert(list, { ... })
+	end
+	local function sides(w, h, deep, x, y, color, mat) -- the same on all four sides
+		add(w, h, deep, x, y, 0, color, mat or M.SmoothPlastic)
+		add(deep, h, w, 0, y, -x, color, mat or M.SmoothPlastic)
+	end
+	for n, tone in { "7d4e24", "8f5c2c", "71451f", "966331", "835327" } do
+		add(3.1, 0.52, 3.1, 0, (n - 3) * 0.57, 0, tone, M.SmoothPlastic)
+	end
+	for _, x in { -1.45, 1.45 } do
+		for _, z in { -1.45, 1.45 } do
+			add(0.4, 3, 0.4, x, 0, z, "2c343b", M.Metal)
+			for _, y in { -1.42, 1.42 } do
+				add(0.66, 0.6, 0.66, x, y, z, "9a4a1c", M.Metal)
+			end
+		end
+		for _, y in { -1.42, 1.42 } do
+			add(3, 0.38, 0.4, 0, y, x, "2c343b", M.Metal)
+			add(0.4, 0.38, 3, x, y, 0, "2c343b", M.Metal)
+			sides(0.16, 0.16, 3.62, x, y, "d6a05c") -- rivets
+		end
+	end
+	-- the painted sign
+	sides(2.06, 1.86, 3.16, 0, 0, "c9b283")
+	sides(1.86, 1.66, 3.2, 0, 0, "1a5a57")
+	local px = 0.16
+	for row, line in {
+		"..ooooo..",
+		".oowwwoo.",
+		"ooowwwooo",
+		"o.......o",
+		".o.....o.",
+		"..o...o..",
+		"...bbb...",
+		"...bbb...",
+	} do
+		local at = 1
+		while at <= 9 do
+			local c, last = line:sub(at, at), at
+			while last < 9 and line:sub(last + 1, last + 1) == c do
+				last += 1
+			end
+			if c ~= "." then
+				local color = c == "w" and "dccba6" or c == "b" and "ffc145" or row > 3 and "c9b283" or "c44a1a"
+				sides((last - at + 1) * px, px, 3.24, ((at + last) / 2 - 5) * px, (4.5 - row) * px, color)
+			end
+			at = last + 1
+		end
+	end
+	-- lid, straps, latches
+	add(3.04, 0.2, 3.04, 0, 1.6, 0, "1a5a57", M.SmoothPlastic)
+	add(2.3, 0.08, 2.3, 0, 1.72, 0, "226d69", M.SmoothPlastic)
+	sides(0.34, 0.5, 3.4, 0, 1.38, "ffc145", M.Metal)
+	sides(0.14, 0.2, 3.46, 0, 1.32, "4a3410")
+	-- beacon
+	add(1, 0.16, 1, 0, 1.82, 0, "2c343b", M.Metal)
+	add(0.5, 0.42, 0.5, 0, 2.1, 0, "ffc145", M.Neon, { 18, 1.4, "ffc145" })
+	for _, x in { -0.32, 0.32 } do
+		for _, z in { -0.32, 0.32 } do
+			add(0.1, 0.46, 0.1, x, 2.1, z, "9a4a1c", M.Metal)
+		end
+	end
+	add(0.78, 0.12, 0.78, 0, 2.37, 0, "9a4a1c", M.Metal)
+	Look.Blocks.supply = list
+end
 
 local function ore(speck)
 	local list = { { 4, 4, 4, 0, 0, 0, STONE, M.Slate } }

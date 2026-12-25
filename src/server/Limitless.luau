@@ -3,37 +3,23 @@ local Mobs=require(script.Parent.Mobs)
 local C=require(game.ReplicatedStorage.Shared.Config)
 local Progress=require(script.Parent.Progress)
 local L={}
+local Skins=require(game.ReplicatedStorage.Shared.HeroSkins)
+local function lookOf(player) return player and player:GetAttribute("HeroLook") or "" end
+-- active: Gojo, who has the abilities. Otherwise the look the player picked, or their own avatar.
 local function dress(char,active)
- local old=char:FindFirstChild("GojoUniform")
- if old then old:Destroy() end
- for _,p in char:GetDescendants() do
-  if p:IsA("BasePart") or p:IsA("Decal") then
-   local saved=p:GetAttribute("BeforeGojo")
-   if saved~=nil then
-    p.Transparency=saved
-    p:SetAttribute("BeforeGojo",nil)
-   end
-  end
- end
- if not active then return end
- for _,p in char:GetDescendants() do
-  if (p:IsA("BasePart") and (p.Parent==char or p:FindFirstAncestorOfClass("Accessory"))) or p:IsA("Decal") then
-   p:SetAttribute("BeforeGojo",p.Transparency)
-   p.Transparency=1
-  end
- end
- S.outfit(char,false)
+ local look=lookOf(game.Players:GetPlayerFromCharacter(char))
+ Skins.wear(char,active and "Gojo" or look~="" and look or nil)
 end
 L.dress=dress
 function L.spawn(player,char,d)
  d.shield=0
  player:SetAttribute("Gojo",d.gojo==true)
- if d.gojo then dress(char,true) end
+ if d.gojo or lookOf(player)~="" then dress(char,d.gojo==true) end
  if not player:HasAppearanceLoaded() then
   local connection
   connection=player.CharacterAppearanceLoaded:Connect(function(ready)
    connection:Disconnect()
-   if ready==char and d.gojo and char.Parent then dress(char,true) end
+   if ready==char and (d.gojo or lookOf(player)~="") and char.Parent then dress(char,d.gojo==true) end
   end)
  end
 end
@@ -41,14 +27,16 @@ function L.install(Do,data,parts,Sync)
  function Do.hero(player,id)
   local d=data[player]
   local char=parts(player)
-  if not char or (id~="Gojo" and id~="Survivor") or os.clock()<(d.swap or 0) then return end
+  local look=type(id)=="string" and Skins.looks[id] and id or ""
+  if not char or (id~="Gojo" and id~="Survivor" and look=="") or os.clock()<(d.swap or 0) then return end
   local on=id=="Gojo"
-  if on==(d.gojo==true) then return end
+  if on==(d.gojo==true) and look==lookOf(player) then return end
   if on and Progress.best(player)<C.GojoNight then return end
   d.swap=os.clock()+.5
   player:SetAttribute('HeroSwap',workspace:GetServerTimeNow()+.5)
   d.gojo=on
   d.shield=0
+  player:SetAttribute("HeroLook",look)
   dress(char,on)
   player:SetAttribute("Gojo",on)
  end

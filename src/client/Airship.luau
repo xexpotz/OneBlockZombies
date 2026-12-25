@@ -97,11 +97,48 @@ local function smooth(t)
 	return t * t * (3 - 2 * t)
 end
 
+-- Yellow signal smoke once it is down, so it can be found from far away, and a puff of dust as it lands.
+local function signal(crate, landing)
+	if not crate.Parent then
+		return
+	end
+	local spot = Instance.new("Attachment")
+	spot.Position = Vector3.new(0, 2.4, 0)
+	spot.Parent = crate
+	local smoke = Instance.new("ParticleEmitter")
+	smoke.Texture = "rbxasset://textures/particles/smoke_main.dds"
+	smoke.Color = ColorSequence.new(Color3.fromHex("ffb400"), Color3.fromHex("ff7a00"))
+	smoke.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.4), NumberSequenceKeypoint.new(1, 3.2) })
+	smoke.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 1),
+		NumberSequenceKeypoint.new(0.1, 0.25),
+		NumberSequenceKeypoint.new(1, 1),
+	})
+	smoke.Lifetime, smoke.Rate = NumberRange.new(2.5, 3.5), 7
+	smoke.Speed, smoke.SpreadAngle = NumberRange.new(4, 5.5), Vector2.new(6, 6)
+	smoke.Rotation, smoke.RotSpeed = NumberRange.new(0, 360), NumberRange.new(-25, 25)
+	smoke.LightInfluence = 1
+	smoke.Parent = spot
+	if landing then
+		local ground = Instance.new("Attachment")
+		ground.Position = Vector3.new(0, -1.4, 0)
+		ground.Parent = crate
+		local dust = smoke:Clone()
+		dust.Color = ColorSequence.new(Color3.fromHex("d8c6a4"))
+		dust.Lifetime, dust.Rate = NumberRange.new(0.5, 0.9), 0
+		dust.Speed, dust.SpreadAngle = NumberRange.new(7, 11), Vector2.new(180, 8)
+		dust.EmissionDirection, dust.Drag = Enum.NormalId.Front, 4
+		dust.Parent = ground
+		dust:Emit(22)
+	end
+end
+
 local function watch(crate)
 	if crate.Name ~= "Supply" or not crate:GetAttribute("Born") then
 		return
 	end
 	local age = workspace:GetServerTimeNow() - crate:GetAttribute("Born")
+	task.delay(math.max(T.land - age, 0), signal, crate, age < T.land)
 	if age > T.gone then
 		return
 	end
@@ -160,7 +197,7 @@ function Airship.step()
 			end
 			-- after the drop the empty rope is reeled back in
 			local reel = smooth((t - T.land) / (T.leave - T.land))
-			local low = (at + Vector3.new(0, 1.6, 0)):Lerp(hook - Vector3.new(0, 0.5, 0), reel)
+			local low = (at + Vector3.new(0, 2.4, 0)):Lerp(hook - Vector3.new(0, 0.5, 0), reel)
 			local gap = hook - low
 			f.rope.Size = Vector3.new(0.2, math.max(gap.Magnitude, 0.1), 0.2)
 			f.rope.CFrame = CFrame.lookAt(low + gap / 2, hook, Vector3.xAxis) * CFrame.Angles(math.pi / 2, 0, 0)

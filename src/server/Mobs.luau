@@ -386,6 +386,9 @@ local function huntSpeed(mob, dist)
 	local base = spec.speed * (mob.phase and 1 + 0.15 * (mob.phase - 1) or 1)
 	local top = math.max(spec.speed >= H.quick and H.quickTop or H.top, spec.speed)
 	local speed = math.min(base * (mob.rush and H.rush or H.pace), top)
+	if os.clock() < (mob.slowUntil or 0) then
+		speed *= mob.slowBy -- a hero's cold or sunlight (Mobs.slow)
+	end
 	if speed ~= mob.pace then
 		mob.pace = speed
 		mob.box:SetAttribute("Pace", speed) -- so the legs keep up on players' screens
@@ -404,6 +407,12 @@ local function crowded(mob)
 		end
 	end
 	return false
+end
+
+-- by: what is left of its speed, 0 to 1. Bosses shrug off most of it.
+function Mobs.slow(mob, by, seconds)
+	mob.slowBy = mob.spec.boss and 1 - (1 - by) * 0.35 or by
+	mob.slowUntil = os.clock() + seconds
 end
 
 function Mobs.freeze(mob,seconds)
