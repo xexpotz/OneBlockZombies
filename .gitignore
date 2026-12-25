@@ -1,0 +1,6 @@
+__pycache__/
+*.blend1
+*.rbxl.lock
+build.rbxl
+sourcemap.json
+.env

@@ -1,0 +1,272 @@
+[
+  {
+    "name": "Stone",
+    "top": 0,
+    "side": 0,
+    "bottom": 0
+  },
+  {
+    "name": "Granite",
+    "top": 1,
+    "side": 1,
+    "bottom": 1
+  },
+  {
+    "name": "PolishedGranite",
+    "top": 2,
+    "side": 2,
+    "bottom": 2
+  },
+  {
+    "name": "Diorite",
+    "top": 3,
+    "side": 3,
+    "bottom": 3
+  },
+  {
+    "name": "PolishedDiorite",
+    "top": 4,
+    "side": 4,
+    "bottom": 4
+  },
+  {
+    "name": "Andesite",
+    "top": 5,
+    "side": 5,
+    "bottom": 5
+  },
+  {
+    "name": "PolishedAndesite",
+    "top": 6,
+    "side": 6,
+    "bottom": 6
+  },
+  {
+    "name": "Deepslate",
+    "top": 7,
+    "side": 45,
+    "bottom": 7
+  },
+  {
+    "name": "CobbledDeepslate",
+    "top": 8,
+    "side": 8,
+    "bottom": 8
+  },
+  {
+    "name": "PolishedDeepslate",
+    "top": 9,
+    "side": 9,
+    "bottom": 9
+  },
+  {
+    "name": "Calcite",
+    "top": 10,
+    "side": 10,
+    "bottom": 10
+  },
+  {
+    "name": "Tuff",
+    "top": 11,
+    "side": 11,
+    "bottom": 11
+  },
+  {
+    "name": "GrassBlock",
+    "top": 12,
+    "side": 46,
+    "bottom": 13
+  },
+  {
+    "name": "Dirt",
+    "top": 13,
+    "side": 13,
+    "bottom": 13
+  },
+  {
+    "name": "CoarseDirt",
+    "top": 14,
+    "side": 14,
+    "bottom": 14
+  },
+  {
+    "name": "Podzol",
+    "top": 15,
+    "side": 47,
+    "bottom": 13
+  },
+  {
+    "name": "CrimsonNylium",
+    "top": 16,
+    "side": 48,
+    "bottom": 49
+  },
+  {
+    "name": "WarpedNylium",
+    "top": 17,
+    "side": 50,
+    "bottom": 49
+  },
+  {
+    "name": "Cobblestone",
+    "top": 18,
+    "side": 18,
+    "bottom": 18
+  },
+  {
+    "name": "OakPlanks",
+    "top": 19,
+    "side": 19,
+    "bottom": 19
+  },
+  {
+    "name": "SprucePlanks",
+    "top": 20,
+    "side": 20,
+    "bottom": 20
+  },
+  {
+    "name": "BirchPlanks",
+    "top": 21,
+    "side": 21,
+    "bottom": 21
+  },
+  {
+    "name": "JunglePlanks",
+    "top": 22,
+    "side": 22,
+    "bottom": 22
+  },
+  {
+    "name": "AcaciaPlanks",
+    "top": 23,
+    "side": 23,
+    "bottom": 23
+  },
+  {
+    "name": "DarkOakPlanks",
+    "top": 24,
+    "side": 24,
+    "bottom": 24
+  },
+  {
+    "name": "CrimsonPlanks",
+    "top": 25,
+    "side": 25,
+    "bottom": 25
+  },
+  {
+    "name": "WarpedPlanks",
+    "top": 26,
+    "side": 26,
+    "bottom": 26
+  },
+  {
+    "name": "Bedrock",
+    "top": 27,
+    "side": 27,
+    "bottom": 27
+  },
+  {
+    "name": "Sand",
+    "top": 28,
+    "side": 28,
+    "bottom": 28
+  },
+  {
+    "name": "RedSand",
+    "top": 29,
+    "side": 29,
+    "bottom": 29
+  },
+  {
+    "name": "Gravel",
+    "top": 30,
+    "side": 30,
+    "bottom": 30
+  },
+  {
+    "name": "GoldOre",
+    "top": 31,
+    "side": 31,
+    "bottom": 31
+  },
+  {
+    "name": "DeepslateGoldOre",
+    "top": 32,
+    "side": 32,
+    "bottom": 32
+  },
+  {
+    "name": "IronOre",
+    "top": 33,
+    "side": 33,
+    "bottom": 33
+  },
+  {
+    "name": "DeepslateIronOre",
+    "top": 34,
+    "side": 34,
+    "bottom": 34
+  },
+  {
+    "name": "CopperOre",
+    "top": 35,
+    "side": 35,
+    "bottom": 35
+  },
+  {
+    "name": "CoalOre",
+    "top": 36,
+    "side": 36,
+    "bottom": 36
+  },
+  {
+    "name": "NetherGoldOre",
+    "top": 37,
+    "side": 37,
+    "bottom": 37
+  },
+  {
+    "name": "OakLog",
+    "top": 38,
+    "side": 51,
+    "bottom": 38
+  },
+  {
+    "name": "SpruceLog",
+    "top": 39,
+    "side": 52,
+    "bottom": 39
+  },
+  {
+    "name": "BirchLog",
+    "top": 40,
+    "side": 53,
+    "bottom": 40
+  },
+  {
+    "name": "JungleLog",
+    "top": 41,
+    "side": 54,
+    "bottom": 41
+  },
+  {
+    "name": "AcaciaLog",
+    "top": 42,
+    "side": 55,
+    "bottom": 42
+  },
+  {
+    "name": "DarkOakLog",
+    "top": 43,
+    "side": 56,
+    "bottom": 43
+  },
+  {
+    "name": "CrimsonStem",
+    "top": 44,
+    "side": 57,
+    "bottom": 44
+  }
+]

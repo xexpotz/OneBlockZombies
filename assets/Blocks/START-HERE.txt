@@ -1,0 +1,13 @@
+ONE BLOCK ZOMBIES  /  45 BUILDING BLOCKS
+
+Extract the whole ZIP. Open Blocks.blend in Blender to edit the full set. The atlas is packed. Each unit cube has 6 flat faces and 12 triangles. The preview uses directional shading. Game lighting will vary.
+
+ROBLOX STUDIO
+Back up the One Block Zombies place first. Import BlockSet.fbx with Atlas.png beside it. Keep the 45 named MeshParts separate. FBX contains individual alternatives if you want only one. Keep that folder beside Atlas.png.
+If the material is missing, import Atlas.png as an image and enter its rbxassetid:// number in Install.luau. Select just the full imported model in Explorer. In edit mode paste the script into the Studio Command Bar. The script copies all 45 blocks to ServerStorage.OBZBlocks and leaves the imported display untouched. Change size from 4 to match your building grid before running. The script sets pixelated filtering on supported SurfaceAppearance instances. Check grass orientation, ore details and adjacent block seams in Play mode. Studio import and gameplay have not been tested here.
+
+CLAUDE HANDOFF
+Work only on One Block Zombies [GUNS]. Leave DEADZONE and DREADLINE untouched. Back up the place. Follow the import instructions above. Connect the server's existing mining, regeneration and placement code to the new templates by name, preserving drops, collision, grid size, player data and progression. Keep old templates available for rollback. Verify all 45 IDs, mine and replace a grass block, test one log and one ore, and show me actual Studio screenshots and any errors. Save a separate local version. Do not publish the game.
+
+TEXTURES
+Reconstructed from the supplied 9 by 5 screenshot. Each 16 by 16 tile is enlarged fivefold with a 10-pixel border. Blocks.json indexes tiles starting at zero, ten across. Most blocks repeat the visible top pattern. Bark, layered terrain and deepslate use side samples. Hidden faces are inferred. Names are inferred from appearance. These are reference studies. Use textures you have rights to distribute for a public release.

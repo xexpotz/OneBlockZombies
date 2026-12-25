@@ -1,0 +1,512 @@
+[
+  {
+    "name": "Brute",
+    "family": 0,
+    "variant": 0,
+    "parts": {
+      "Shell": 1432,
+      "Eyes": 7512,
+      "Tongue": 1392,
+      "LowerBite": 608,
+      "UpperBite": 608,
+      "Crest": 2584,
+      "Arm-1": 1228,
+      "Leg-1": 884,
+      "Arm1": 1228,
+      "Leg1": 884
+    }
+  },
+  {
+    "name": "Walker",
+    "family": 0,
+    "variant": 1,
+    "parts": {
+      "Shell": 1432,
+      "Eyes": 7512,
+      "Tongue": 1392,
+      "LowerBite": 608,
+      "UpperBite": 608,
+      "Crest": 2584,
+      "Arm-1": 1228,
+      "Leg-1": 884,
+      "Arm1": 1228,
+      "Leg1": 884
+    }
+  },
+  {
+    "name": "Burrower",
+    "family": 0,
+    "variant": 2,
+    "parts": {
+      "Shell": 1432,
+      "Eyes": 7512,
+      "Tongue": 1392,
+      "LowerBite": 608,
+      "UpperBite": 608,
+      "Crest": 2584,
+      "Arm-1": 1228,
+      "Leg-1": 884,
+      "Arm1": 1228,
+      "Leg1": 884
+    }
+  },
+  {
+    "name": "CinderGuard",
+    "family": 0,
+    "variant": 3,
+    "parts": {
+      "Shell": 1432,
+      "Eyes": 7512,
+      "Tongue": 1392,
+      "LowerBite": 608,
+      "UpperBite": 608,
+      "Crest": 2584,
+      "Arm-1": 1228,
+      "Leg-1": 884,
+      "Arm1": 1228,
+      "Leg1": 884
+    }
+  },
+  {
+    "name": "InfectedTitan",
+    "family": 0,
+    "variant": 4,
+    "parts": {
+      "Shell": 1432,
+      "Eyes": 7512,
+      "Tongue": 1392,
+      "LowerBite": 608,
+      "UpperBite": 608,
+      "Crest": 2584,
+      "Arm-1": 1228,
+      "Leg-1": 884,
+      "Arm1": 1228,
+      "Leg1": 884
+    }
+  },
+  {
+    "name": "Screamer",
+    "family": 1,
+    "variant": 0,
+    "parts": {
+      "Shell": 1084,
+      "Crest": 176,
+      "Eyes": 192,
+      "Tongue": 1392,
+      "UpperBite": 836,
+      "Arm-1": 884,
+      "Leg-1": 884,
+      "LowerBite": 836,
+      "Arm1": 884,
+      "Leg1": 884
+    }
+  },
+  {
+    "name": "Jumper",
+    "family": 1,
+    "variant": 1,
+    "parts": {
+      "Shell": 1084,
+      "Crest": 176,
+      "Eyes": 192,
+      "Tongue": 1392,
+      "UpperBite": 836,
+      "Arm-1": 884,
+      "Leg-1": 884,
+      "LowerBite": 836,
+      "Arm1": 884,
+      "Leg1": 884
+    }
+  },
+  {
+    "name": "FieldMedic",
+    "family": 1,
+    "variant": 2,
+    "parts": {
+      "Shell": 1084,
+      "Crest": 176,
+      "Eyes": 192,
+      "Tongue": 1392,
+      "UpperBite": 836,
+      "Arm-1": 884,
+      "Leg-1": 884,
+      "LowerBite": 836,
+      "Arm1": 884,
+      "Leg1": 884
+    }
+  },
+  {
+    "name": "Quarantine",
+    "family": 1,
+    "variant": 3,
+    "parts": {
+      "Shell": 1084,
+      "Crest": 176,
+      "Eyes": 192,
+      "Tongue": 1392,
+      "UpperBite": 836,
+      "Arm-1": 884,
+      "Leg-1": 884,
+      "LowerBite": 836,
+      "Arm1": 884,
+      "Leg1": 884
+    }
+  },
+  {
+    "name": "VoidColossus",
+    "family": 1,
+    "variant": 4,
+    "parts": {
+      "Shell": 1084,
+      "Crest": 176,
+      "Eyes": 192,
+      "Tongue": 1392,
+      "UpperBite": 836,
+      "Arm-1": 884,
+      "Leg-1": 884,
+      "LowerBite": 836,
+      "Arm1": 884,
+      "Leg1": 884
+    }
+  },
+  {
+    "name": "Spitter",
+    "family": 2,
+    "variant": 0,
+    "parts": {
+      "Shell": 2672,
+      "Crest": 528,
+      "Eyes": 7424,
+      "Tongue": 1856,
+      "LowerBite": 1824,
+      "UpperBite": 1824,
+      "Arm-1": 960,
+      "Leg-1": 884,
+      "Arm1": 960,
+      "Leg1": 884
+    }
+  },
+  {
+    "name": "Runner",
+    "family": 2,
+    "variant": 1,
+    "parts": {
+      "Shell": 2672,
+      "Crest": 528,
+      "Eyes": 7424,
+      "Tongue": 1856,
+      "LowerBite": 1824,
+      "UpperBite": 1824,
+      "Arm-1": 960,
+      "Leg-1": 884,
+      "Arm1": 960,
+      "Leg1": 884
+    }
+  },
+  {
+    "name": "ToxicSpitter",
+    "family": 2,
+    "variant": 2,
+    "parts": {
+      "Shell": 2672,
+      "Crest": 528,
+      "Eyes": 7424,
+      "Tongue": 1856,
+      "LowerBite": 1824,
+      "UpperBite": 1824,
+      "Arm-1": 960,
+      "Leg-1": 884,
+      "Arm1": 960,
+      "Leg1": 884
+    }
+  },
+  {
+    "name": "ShockTrooper",
+    "family": 2,
+    "variant": 3,
+    "parts": {
+      "Shell": 2672,
+      "Crest": 528,
+      "Eyes": 7424,
+      "Tongue": 1856,
+      "LowerBite": 1824,
+      "UpperBite": 1824,
+      "Arm-1": 960,
+      "Leg-1": 884,
+      "Arm1": 960,
+      "Leg1": 884
+    }
+  },
+  {
+    "name": "ToxicKing",
+    "family": 2,
+    "variant": 4,
+    "parts": {
+      "Shell": 2672,
+      "Crest": 528,
+      "Eyes": 7424,
+      "Tongue": 1856,
+      "LowerBite": 1824,
+      "UpperBite": 1824,
+      "Arm-1": 960,
+      "Leg-1": 884,
+      "Arm1": 960,
+      "Leg1": 884
+    }
+  },
+  {
+    "name": "Crawler",
+    "family": 3,
+    "variant": 0,
+    "parts": {
+      "Shell": 7584,
+      "Crest": 1920,
+      "Eyes": 1392,
+      "Tongue": 464,
+      "LowerBite": 912,
+      "UpperBite": 912,
+      "Arm-1": 1766,
+      "Leg-1": 1240,
+      "Arm1": 1766,
+      "Leg1": 1240
+    }
+  },
+  {
+    "name": "Exploder",
+    "family": 3,
+    "variant": 1,
+    "parts": {
+      "Shell": 7584,
+      "Crest": 1920,
+      "Eyes": 1392,
+      "Tongue": 464,
+      "LowerBite": 912,
+      "UpperBite": 912,
+      "Arm-1": 1766,
+      "Leg-1": 1240,
+      "Arm1": 1766,
+      "Leg1": 1240
+    }
+  },
+  {
+    "name": "SporeRunner",
+    "family": 3,
+    "variant": 2,
+    "parts": {
+      "Shell": 7584,
+      "Crest": 1920,
+      "Eyes": 1392,
+      "Tongue": 464,
+      "LowerBite": 912,
+      "UpperBite": 912,
+      "Arm-1": 1766,
+      "Leg-1": 1240,
+      "Arm1": 1766,
+      "Leg1": 1240
+    }
+  },
+  {
+    "name": "Corsair",
+    "family": 3,
+    "variant": 3,
+    "parts": {
+      "Shell": 7584,
+      "Crest": 1920,
+      "Eyes": 1392,
+      "Tongue": 464,
+      "LowerBite": 912,
+      "UpperBite": 912,
+      "Arm-1": 1766,
+      "Leg-1": 1240,
+      "Arm1": 1766,
+      "Leg1": 1240
+    }
+  },
+  {
+    "name": "HiveMother",
+    "family": 3,
+    "variant": 4,
+    "parts": {
+      "Shell": 7584,
+      "Crest": 1920,
+      "Eyes": 1392,
+      "Tongue": 464,
+      "LowerBite": 912,
+      "UpperBite": 912,
+      "Arm-1": 1766,
+      "Leg-1": 1240,
+      "Arm1": 1766,
+      "Leg1": 1240
+    }
+  },
+  {
+    "name": "Armored",
+    "family": 4,
+    "variant": 0,
+    "parts": {
+      "Shell": 1856,
+      "Eyes": 5568,
+      "Crest": 136,
+      "Tongue": 136,
+      "LowerBite": 836,
+      "Arm-1": 980,
+      "Leg-1": 884,
+      "UpperBite": 836,
+      "Arm1": 980,
+      "Leg1": 884
+    }
+  },
+  {
+    "name": "VaultBreaker",
+    "family": 4,
+    "variant": 1,
+    "parts": {
+      "Shell": 1856,
+      "Eyes": 5568,
+      "Crest": 136,
+      "Tongue": 136,
+      "LowerBite": 836,
+      "Arm-1": 980,
+      "Leg-1": 884,
+      "UpperBite": 836,
+      "Arm1": 980,
+      "Leg1": 884
+    }
+  },
+  {
+    "name": "RiotWalker",
+    "family": 4,
+    "variant": 2,
+    "parts": {
+      "Shell": 1856,
+      "Eyes": 5568,
+      "Crest": 136,
+      "Tongue": 136,
+      "LowerBite": 836,
+      "Arm-1": 980,
+      "Leg-1": 884,
+      "UpperBite": 836,
+      "Arm1": 980,
+      "Leg1": 884
+    }
+  },
+  {
+    "name": "FireChief",
+    "family": 4,
+    "variant": 3,
+    "parts": {
+      "Shell": 1856,
+      "Eyes": 5568,
+      "Crest": 136,
+      "Tongue": 136,
+      "LowerBite": 836,
+      "Arm-1": 980,
+      "Leg-1": 884,
+      "UpperBite": 836,
+      "Arm1": 980,
+      "Leg1": 884
+    }
+  },
+  {
+    "name": "Abomination",
+    "family": 4,
+    "variant": 4,
+    "parts": {
+      "Shell": 1856,
+      "Eyes": 5568,
+      "Crest": 136,
+      "Tongue": 136,
+      "LowerBite": 836,
+      "Arm-1": 980,
+      "Leg-1": 884,
+      "UpperBite": 836,
+      "Arm1": 980,
+      "Leg1": 884
+    }
+  },
+  {
+    "name": "FrostWarden",
+    "family": 5,
+    "variant": 0,
+    "parts": {
+      "Shell": 1036,
+      "Tongue": 464,
+      "LowerBite": 532,
+      "UpperBite": 532,
+      "Crest": 604,
+      "Eyes": 3156,
+      "Arm-1": 1066,
+      "Leg-1": 854,
+      "Arm1": 1066,
+      "Leg1": 778
+    }
+  },
+  {
+    "name": "CoalMiner",
+    "family": 5,
+    "variant": 1,
+    "parts": {
+      "Shell": 1036,
+      "Tongue": 464,
+      "LowerBite": 532,
+      "UpperBite": 532,
+      "Crest": 604,
+      "Eyes": 3156,
+      "Arm-1": 1066,
+      "Leg-1": 854,
+      "Arm1": 1066,
+      "Leg1": 778
+    }
+  },
+  {
+    "name": "AshProspector",
+    "family": 5,
+    "variant": 2,
+    "parts": {
+      "Shell": 1036,
+      "Tongue": 464,
+      "LowerBite": 532,
+      "UpperBite": 532,
+      "Crest": 604,
+      "Eyes": 3156,
+      "Arm-1": 1066,
+      "Leg-1": 854,
+      "Arm1": 1066,
+      "Leg1": 778
+    }
+  },
+  {
+    "name": "HiveMonarch",
+    "family": 5,
+    "variant": 3,
+    "parts": {
+      "Shell": 1036,
+      "Tongue": 464,
+      "LowerBite": 532,
+      "UpperBite": 532,
+      "Crest": 604,
+      "Eyes": 3156,
+      "Arm-1": 1066,
+      "Leg-1": 854,
+      "Arm1": 1066,
+      "Leg1": 778
+    }
+  },
+  {
+    "name": "VoidReaper",
+    "family": 5,
+    "variant": 4,
+    "parts": {
+      "Shell": 1036,
+      "Tongue": 464,
+      "LowerBite": 532,
+      "UpperBite": 532,
+      "Crest": 604,
+      "Eyes": 3156,
+      "Arm-1": 1066,
+      "Leg-1": 854,
+      "Arm1": 1066,
+      "Leg1": 778
+    }
+  }
+]
